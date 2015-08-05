@@ -1,14 +1,19 @@
 # Overview #
 MasterLogViewer is a WPF C# .NET 3.5 application
 
-Key Features
+**Key Features**
 
-* Search, browse & live monitor SharePoint 2007, 2010 & 2013 farm logs on single & multiserver farms
+* Search, browse & live monitor SharePoint 2007, 2010 & 2013 logs on single & multiserver farms
 * Search, browse & live monitor Windows event logs
 * Tabbed modern interface
 * Customizable including a dark theme
 
-[Download the Latest Executable](https://bitbucket.org/unimorphic/masterlogviewer/downloads/MasterLogViewer-1.0.zip)
+**[Download the Latest Executable](https://bitbucket.org/unimorphic/masterlogviewer/downloads/MasterLogViewer-1.0.zip)**
+
+
+# Screen Shot #
+
+![MasterLogViewer.png](https://bitbucket.org/repo/k6qqMn/images/279024899-MasterLogViewer.png)
 
 
 # Source Code #
@@ -21,6 +26,7 @@ Dependencies
 * [WPF Toolkit](http://wpf.codeplex.com/releases/view/40535)
 * [Modern UI](https://github.com/firstfloorsoftware/mui) (Converted to .NET 3.5)
 * WPF Shell Integration Library
+* Icons generated using [Metro Studio](http://www.syncfusion.com/downloads/metrostudio)
 
 
 # FAQ #
@@ -29,7 +35,7 @@ Dependencies
 A. There are two reasons:
 
 1. When running in SP2013, the current method used to determine the farm structure requires admin rights
-1. Security Windows event logs require admin right to view
+1. Some Windows event logs require admin right to view
 
 **Q. Why .NET 3.5? Why not upgrade to .NET X.X?**
 
