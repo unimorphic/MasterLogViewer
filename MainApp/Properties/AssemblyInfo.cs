@@ -10,7 +10,7 @@ using System.Windows;
 [assembly: AssemblyConfiguration( "" )]
 [assembly: AssemblyCompany( "Unimorphic" )]
 [assembly: AssemblyProduct( "MasterLogViewer" )]
-[assembly: AssemblyCopyright( "Copyright © 2014 Unimorphic" )]
+[assembly: AssemblyCopyright( "Copyright © 2015 Unimorphic" )]
 [assembly: AssemblyTrademark( "" )]
 [assembly: AssemblyCulture( "" )]
 
