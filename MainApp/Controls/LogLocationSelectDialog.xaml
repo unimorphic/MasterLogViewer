@@ -1,0 +1,15 @@
+﻿<mui:ModernDialog x:Class="MasterLogViewer.Controls.LogLocationSelectDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mui="http://firstfloorsoftware.com/ModernUI"
+        Title="Log Location" Height="500" Width="500" SizeToContent="Manual" Closing="Dialog_OnClosing">
+    <Grid>
+        <TreeView Name="contents" ItemsSource="{Binding Contents}" MouseDoubleClick="Contents_ItemDoubleClicked">
+            <TreeView.ItemTemplate>
+                <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+                    <TextBlock Text="{Binding Title}" />
+                </HierarchicalDataTemplate>
+            </TreeView.ItemTemplate>
+        </TreeView>
+    </Grid>
+</mui:ModernDialog>

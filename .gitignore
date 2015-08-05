@@ -1,0 +1,9 @@
+_ReSharper*/
+AppPackages/
+[Bb]in
+obj/
+*.suo
+*.DotSettings
+SPLogViewer/Assemblies/*.pdb
+SPLogViewer/Assemblies/*.xml
+*.user

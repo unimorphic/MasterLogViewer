@@ -1,0 +1,15 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <ResourceDictionary.MergedDictionaries>
+
+        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Themes/Generic/ColorBox.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Themes/Generic/DirectoryBox.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Themes/Generic/DirectoryBrowser.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Themes/Generic/LoadingAnim.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Themes/Generic/ScrollViewer.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Themes/Generic/TabControlAdv.xaml" />
+
+    </ResourceDictionary.MergedDictionaries>
+
+</ResourceDictionary>

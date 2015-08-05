@@ -1,0 +1,40 @@
+﻿<mui:ModernDialog x:Class="MasterLogViewer.Controls.LogRowViewerDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:Controls="clr-namespace:MasterLogViewer.Controls"
+        xmlns:mui="http://firstfloorsoftware.com/ModernUI"
+        Title="Details" Height="500" Width="500">
+    <mui:ModernDialog.Resources>
+        <Controls:RowValueConverter x:Key="RowValueConverter" />
+    </mui:ModernDialog.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <ItemsControl Name="list" Grid.IsSharedSizeScope="True">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Grid Margin="0,0,0,5">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="title"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="*" MinWidth="450"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding Header}" />
+                        <TextBox Grid.Column="2" IsReadOnly="True" TextWrapping="Wrap" Foreground="{DynamicResource InputText}">
+                            <TextBox.Style>
+                                <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource {x:Type TextBox}}">
+                                    <Setter Property="MaxHeight" Value="200"/>
+                                    <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+                                </Style>
+                            </TextBox.Style>
+                            <TextBox.Text>
+                                <MultiBinding Converter="{StaticResource RowValueConverter}">
+                                    <Binding Path="BindingPath"/>
+                                    <Binding Path="Row" RelativeSource="{RelativeSource FindAncestor, AncestorType={x:Type Controls:LogRowViewerDialog}}"/>
+                                </MultiBinding>
+                            </TextBox.Text>
+                        </TextBox>
+                    </Grid>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </ScrollViewer>
+</mui:ModernDialog>

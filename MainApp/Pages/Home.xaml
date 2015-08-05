@@ -1,0 +1,53 @@
+﻿<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    x:Class="MasterLogViewer.Pages.Home" 
+    mc:Ignorable="d" d:DesignHeight="300" d:DesignWidth="300">
+    <Grid>
+        <ScrollViewer>
+            <ItemsControl Name="linkGroupsList" VerticalAlignment="Center">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <GroupBox Margin="0,0,75,10">
+                            <GroupBox.Header>
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Stretch="Uniform" Data="{Binding Image}" Margin="0,0,5,0" Fill="{Binding Foreground, ElementName=titleBlk}" Height="{Binding ActualHeight, ElementName=titleBlk}" Width="{Binding ActualHeight, ElementName=titleBlk}"/>
+                                    <TextBlock Name="titleBlk" Text="{Binding Title}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </GroupBox.Header>
+                            <ItemsControl ItemsSource="{Binding Links}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+										<Grid>
+											<Button HorizontalAlignment="Left" VerticalAlignment="Top" Margin="5,0,5,20" Click="LinkButton_OnClick">
+												<StackPanel>
+													<Path Data="{Binding Image}" Stretch="Uniform" Fill="{DynamicResource ButtonText}" Width="40" Height="40" RenderTransformOrigin="0.5,0.5" Margin="5" />
+													<TextBlock Text="{Binding Title}" HorizontalAlignment="Center" />
+												</StackPanel>
+											</Button>
+											<Button HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,5,20" Padding="3" Click="LinkMiniButton_OnClick" ToolTipService.ToolTip="Open Locations in Separate Tabs"  Visibility="{Binding MiniLinkImage, Converter={StaticResource StringEmptyToVisibilityConverter}}">
+												<Path Data="{Binding MiniLinkImage}" Stretch="Uniform" Fill="{DynamicResource ButtonText}" Width="15" Height="15" RenderTransformOrigin="0.5,0.5" />
+											</Button>
+										</Grid>
+									</DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </GroupBox>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
